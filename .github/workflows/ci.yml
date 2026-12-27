@@ -1,0 +1,82 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  go:
+    name: go ${{ matrix.go }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        go: ['1.22', '1.23', 'stable']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Switch ref to the v0.1.0 tag once it is published.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: iqworksai/consentiq-sdk-tests
+          ref: 580ae2818dc65ccea783eba52d450df361274923
+          path: consentiq-sdk-tests
+          persist-credentials: false
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: ${{ matrix.go }}
+          cache: false
+
+      - name: gofmt
+        run: test -z "$(gofmt -l .)" || { gofmt -l .; exit 1; }
+
+      - name: go vet
+        run: go vet ./...
+
+      - name: go test
+        env:
+          CONSENTIQ_SDK_VECTORS: ${{ github.workspace }}/consentiq-sdk-tests/vectors/vectors.json
+        run: go test -race -count=1 -cover ./...
+
+      - name: The vector test fails on a wrong expected value
+        if: matrix.go == 'stable'
+        run: |
+          jq '.identityToken.sign[0].expected |= (.[:-1] + (if endswith("0") then "1" else "0" end))' \
+            consentiq-sdk-tests/vectors/vectors.json > "$RUNNER_TEMP/broken-vectors.json"
+          if CONSENTIQ_SDK_VECTORS="$RUNNER_TEMP/broken-vectors.json" go test -count=1 -run '^TestVectors$' ./...; then
+            echo "The vector test passed against a broken vector" >&2
+            exit 1
+          fi
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: stable
+          cache: false
+
+      - name: staticcheck
+        run: go run honnef.co/go/tools/cmd/staticcheck@v0.8.2 ./...
+
+  test:
+    if: always()
+    needs: [go, lint]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Every leg passed
+        env:
+          GO_RESULT: ${{ needs.go.result }}
+          LINT_RESULT: ${{ needs.lint.result }}
+        run: '[ "$GO_RESULT" = success ] && [ "$LINT_RESULT" = success ]'
