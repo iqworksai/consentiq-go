@@ -175,7 +175,7 @@ type ConsentCreatedEvent struct {
 	SentAt string `json:"sent_at"`
 	Source string `json:"source"`
 	Type   string `json:"type"`
-	// The webhook contract version, 2026-09-10 today.
+	// The webhook contract version, a date in YYYY-MM-DD form. A new version is announced when the contract changes.
 	Version string `json:"version"`
 	// AdditionalProperties holds the fields the spec does not name, kept as received.
 	AdditionalProperties map[string]json.RawMessage `json:"-"`
@@ -658,7 +658,7 @@ type ConsentUpdatedEvent struct {
 	SentAt string `json:"sent_at"`
 	Source string `json:"source"`
 	Type   string `json:"type"`
-	// The webhook contract version, 2026-09-10 today.
+	// The webhook contract version, a date in YYYY-MM-DD form. A new version is announced when the contract changes.
 	Version string `json:"version"`
 	// AdditionalProperties holds the fields the spec does not name, kept as received.
 	AdditionalProperties map[string]json.RawMessage `json:"-"`
@@ -1010,7 +1010,7 @@ type ConsentWebhookEvent struct {
 	Source string `json:"source"`
 	// The event type. Kept a string so a receiver built today still parses an event type added later.
 	Type string `json:"type"`
-	// The webhook contract version, 2026-09-10 today.
+	// The webhook contract version, a date in YYYY-MM-DD form. A new version is announced when the contract changes.
 	Version string `json:"version"`
 	// AdditionalProperties holds the fields the spec does not name, kept as received.
 	AdditionalProperties map[string]json.RawMessage `json:"-"`
@@ -1272,7 +1272,7 @@ type ConsentWithdrawnEvent struct {
 	SentAt string `json:"sent_at"`
 	Source string `json:"source"`
 	Type   string `json:"type"`
-	// The webhook contract version, 2026-09-10 today.
+	// The webhook contract version, a date in YYYY-MM-DD form. A new version is announced when the contract changes.
 	Version string `json:"version"`
 	// AdditionalProperties holds the fields the spec does not name, kept as received.
 	AdditionalProperties map[string]json.RawMessage `json:"-"`
@@ -1346,7 +1346,7 @@ type DsrAssignedEvent struct {
 	SentAt string `json:"sent_at"`
 	Source string `json:"source"`
 	Type   string `json:"type"`
-	// The webhook contract version, 2026-09-10 today.
+	// The webhook contract version, a date in YYYY-MM-DD form. A new version is announced when the contract changes.
 	Version string `json:"version"`
 	// AdditionalProperties holds the fields the spec does not name, kept as received.
 	AdditionalProperties map[string]json.RawMessage `json:"-"`
@@ -1420,7 +1420,7 @@ type DsrCreatedEvent struct {
 	SentAt string `json:"sent_at"`
 	Source string `json:"source"`
 	Type   string `json:"type"`
-	// The webhook contract version, 2026-09-10 today.
+	// The webhook contract version, a date in YYYY-MM-DD form. A new version is announced when the contract changes.
 	Version string `json:"version"`
 	// AdditionalProperties holds the fields the spec does not name, kept as received.
 	AdditionalProperties map[string]json.RawMessage `json:"-"`
@@ -1494,7 +1494,7 @@ type DsrOverdueEvent struct {
 	SentAt string `json:"sent_at"`
 	Source string `json:"source"`
 	Type   string `json:"type"`
-	// The webhook contract version, 2026-09-10 today.
+	// The webhook contract version, a date in YYYY-MM-DD form. A new version is announced when the contract changes.
 	Version string `json:"version"`
 	// AdditionalProperties holds the fields the spec does not name, kept as received.
 	AdditionalProperties map[string]json.RawMessage `json:"-"`
@@ -1568,7 +1568,7 @@ type DsrStatusChangedEvent struct {
 	SentAt string `json:"sent_at"`
 	Source string `json:"source"`
 	Type   string `json:"type"`
-	// The webhook contract version, 2026-09-10 today.
+	// The webhook contract version, a date in YYYY-MM-DD form. A new version is announced when the contract changes.
 	Version string `json:"version"`
 	// AdditionalProperties holds the fields the spec does not name, kept as received.
 	AdditionalProperties map[string]json.RawMessage `json:"-"`
@@ -1731,7 +1731,7 @@ type DsrWebhookEvent struct {
 	Source string `json:"source"`
 	// The event type. Kept a string so a receiver built today still parses an event type added later.
 	Type string `json:"type"`
-	// The webhook contract version, 2026-09-10 today.
+	// The webhook contract version, a date in YYYY-MM-DD form. A new version is announced when the contract changes.
 	Version string `json:"version"`
 	// AdditionalProperties holds the fields the spec does not name, kept as received.
 	AdditionalProperties map[string]json.RawMessage `json:"-"`
